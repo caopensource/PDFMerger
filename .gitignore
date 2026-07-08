@@ -1,0 +1,8 @@
+# Editor / IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+Thumbs.db
+EHthumbs.db
+Desktop.ini

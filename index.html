@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="alternate icon" type="image/png" href="/favicon.svg">
+    <meta name="theme-color" content="#060610">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPDF - Compliance & Document Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #05070f;
+            --container-bg: rgba(10, 15, 30, 0.7);
+            --card-bg: rgba(20, 28, 48, 0.6);
+            --card-hover: rgba(30, 41, 67, 0.85);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --primary-grad: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            --accent-glow: rgba(59, 130, 246, 0.15);
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(59, 130, 246, 0.4);
+            --shadow-lg: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 8px 12px -6px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 25px rgba(59, 130, 246, 0.25);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 0%, rgba(139, 92, 246, 0.07) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo-text {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        header {
+            width: 100%;
+            max-width: 1200px;
+            padding: 2rem 1.5rem 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-grad);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .logo-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: #fff;
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #ffffff, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .back-home {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .back-home:hover {
+            border-color: var(--primary);
+            color: var(--text-primary);
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .badge-offline {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            padding: 0.4rem 0.9rem;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
+        }
+
+        .badge-pulse {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        main {
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Nav Tabs */
+        .tabs-nav {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 0.35rem;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            max-width: 650px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.7rem 1rem;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .tab-btn.active {
+            color: #ffffff;
+            background: var(--primary-grad);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.25);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .app-container {
+            background: var(--container-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            backdrop-filter: blur(16px);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary-grad);
+        }
+
+        /* Drag & Drop Zone */
+        .dropzone {
+            border: 2px dashed rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.01);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            border-color: var(--primary);
+            background: var(--accent-glow);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .dropzone-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .dropzone:hover .dropzone-icon {
+            background: var(--primary-grad);
+            color: #ffffff;
+            transform: scale(1.08);
+        }
+
+        .dropzone-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: currentColor;
+        }
+
+        .dropzone-text h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .dropzone-text p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Hidden File Input */
+        .file-input-hidden {
+            display: none;
+        }
+
+        /* Main Workspace Grid (Left Settings, Right Queue) */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (min-width: 900px) {
+            .workspace-grid {
+                grid-template-columns: 320px 1fr;
+            }
+        }
+
+        .settings-sidebar {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .sidebar-section-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .form-input, .form-select {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.65rem 0.85rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.88rem;
+            outline: none;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .form-input:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--accent-glow);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            cursor: pointer;
+            margin-top: 0.25rem;
+        }
+
+        .checkbox-group input {
+            margin-top: 0.2rem;
+            accent-color: var(--primary);
+        }
+
+        .checkbox-label {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Queue List */
+        .queue-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .queue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .queue-title {
+            font-size: 1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .queue-count {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .clear-all-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-family: inherit;
+        }
+
+        .clear-all-btn:hover {
+            color: var(--danger);
+        }
+
+        .file-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            max-height: 480px;
+            overflow-y: auto;
+            padding-right: 0.25rem;
+        }
+
+        .file-list::-webkit-scrollbar { width: 5px; }
+        .file-list::-webkit-scrollbar-track { background: transparent; }
+        .file-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); border-radius: 3px; }
+
+        .file-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .file-item:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            background: var(--card-hover);
+        }
+
+        .file-main-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .file-icon {
+            min-width: 36px;
+            height: 36px;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .file-details {
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .file-name {
+            font-weight: 600;
+            font-size: 0.88rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 0.15rem;
+        }
+
+        .file-meta {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        .meta-dot {
+            width: 3px;
+            height: 3px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+        }
+
+        .compliance-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.2rem;
+        }
+
+        .c-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .cb-success { background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+        .cb-warning { background: rgba(245, 158, 11, 0.12); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.2); }
+        .cb-danger { background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.2); }
+        .cb-neutral { background: rgba(255, 255, 255, 0.05); color: var(--text-secondary); border: 1px solid var(--border); }
+
+        .file-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-shrink: 0;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+        }
+
+        .action-btn.btn-delete:hover {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .action-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        /* Password and Rename inputs inside queue item */
+        .item-expansion-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding-top: 0.6rem;
+            border-top: 1px dashed rgba(255, 255, 255, 0.06);
+        }
+
+        .expansion-field {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .expansion-field label {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .expansion-input {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.35rem 0.6rem;
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            outline: none;
+            flex-grow: 1;
+        }
+
+        .expansion-input:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-inline-unlock {
+            background: var(--primary-grad);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: none;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Processing Dashboard / Action Panel */
+        .action-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .output-name-wrapper {
+            margin-right: auto;
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .action-button {
+            background: var(--primary-grad);
+            border: none;
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .action-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .action-button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .action-button:disabled {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* Status & Logs Container */
+        .status-container {
+            display: none;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 1.25rem;
+            background: rgba(59, 130, 246, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .status-text {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .progress-bar-bg {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary-grad);
+            width: 0%;
+            border-radius: 3px;
+            transition: width 0.2s ease;
+        }
+
+        /* Advisor Layout */
+        .advisor-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 800px) {
+            .advisor-layout {
+                grid-template-columns: 1.2fr 1fr;
+            }
+        }
+
+        .advisor-card-left {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .advisor-content {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .info-item h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .info-item p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .advisor-tip-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(59, 130, 246, 0.03));
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .advisor-tip-icon {
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .advisor-tip-text h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #a7f3d0;
+            margin-bottom: 0.25rem;
+        }
+
+        .advisor-tip-text p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        /* Success/Results Panel */
+        .results-panel {
+            background: rgba(16, 185, 129, 0.03);
+            border: 1px dashed rgba(16, 185, 129, 0.3);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .results-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #a7f3d0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .result-file-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.8rem;
+        }
+
+        .result-file-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            font-family: inherit;
+        }
+
+        .result-file-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .result-file-details {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        /* Success Dialog */
+        .success-dialog {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .dialog-content {
+            background: #090d16;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 460px;
+            width: 90%;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-checkmark {
+            width: 64px;
+            height: 64px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem auto;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .success-checkmark svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+        .dialog-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .dialog-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .dialog-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.65rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dialog-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-success { border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.04); }
+        .toast-error { border-color: rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.04); }
+        .toast-icon { display: flex; align-items: center; justify-content: center; }
+        .toast-icon.success { color: var(--success); }
+        .toast-icon.error { color: var(--danger); }
+        .toast-icon svg { width: 18px; height: 18px; fill: currentColor; }
+        .toast-msg { font-size: 0.85rem; font-weight: 500; }
+
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .credit { font-weight: 500; }
+        .credit span {
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        .footer-note { font-size: 0.78rem; color: rgba(255, 255, 255, 0.3); }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <a href="/" class="logo-container">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 12H5M12 19V5" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <span class="logo-text">AuraPDF</span>
+        </a>
+        <div class="header-actions">
+            <a href="/" class="back-home">← Main Site</a>
+            <div class="badge-offline">
+                <span class="badge-pulse"></span>
+                100% Offline & Private
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main>
+        <!-- Nav Tabs -->
+        <div class="tabs-nav">
+            <button class="tab-btn active" id="tab-btn-merge" onclick="switchTab('merge')">📁 Standard Merger</button>
+            <button class="tab-btn" id="tab-btn-compliance" onclick="switchTab('compliance')">⚖️ Compliance Portal Engine</button>
+            <button class="tab-btn" id="tab-btn-compress" onclick="switchTab('compress')">🗜️ PDF Compressor & Advisor</button>
+        </div>
+
+        <!-- ═══ MODE 1: STANDARD MERGER ═══ -->
+        <div class="tab-panel active" id="panel-merge">
+            <div class="app-container">
+                <div class="dropzone" onclick="triggerBrowse('merge')">
+                    <div class="dropzone-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                        </svg>
+                    </div>
+                    <div class="dropzone-text">
+                        <h3>Drag & Drop PDFs here</h3>
+                        <p>or click to browse files from your computer</p>
+                    </div>
+                    <input type="file" id="input-merge" class="file-input-hidden" multiple accept=".pdf" onchange="handleFileChange(this, 'merge')">
+                </div>
+
+                <div class="status-container" id="status-merge">
+                    <div class="status-header">
+                        <span class="status-text" id="status-text-merge">Processing...</span>
+                        <span id="pct-merge">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="fill-merge"></div>
+                    </div>
+                </div>
+
+                <div class="queue-container" id="queue-merge" style="display:none; margin-top:1.5rem;">
+                    <div class="queue-header">
+                        <div class="queue-title">Files to Merge <span class="queue-count" id="count-merge">0</span></div>
+                        <button class="clear-all-btn" onclick="clearQueue('merge')">Clear All</button>
+                    </div>
+                    <ul class="file-list" id="list-merge"></ul>
+                    <div class="action-footer">
+                        <div class="output-name-wrapper form-group">
+                            <label class="form-label">Output Filename</label>
+                            <input type="text" id="filename-merge" class="form-input" value="merged_document.pdf">
+                        </div>
+                        <button class="action-button" onclick="runStandardMerge()">Merge Files &rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ MODE 2: COMPLIANCE PORTAL ENGINE ═══ -->
+        <div class="tab-panel" id="panel-compliance">
+            <div class="app-container">
+                <div class="dropzone" onclick="triggerBrowse('compliance')">
+                    <div class="dropzone-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+                        </svg>
+                    </div>
+                    <div class="dropzone-text">
+                        <h3>Load Submission Documents</h3>
+                        <p>Drag & drop multiple PDFs, registers, or notices to validate & bundle</p>
+                    </div>
+                    <input type="file" id="input-compliance" class="file-input-hidden" multiple accept=".pdf" onchange="handleFileChange(this, 'compliance')">
+                </div>
+
+                <div class="status-container" id="status-compliance">
+                    <div class="status-header">
+                        <span class="status-text" id="status-text-compliance">Processing...</span>
+                        <span id="pct-compliance">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="fill-compliance"></div>
+                    </div>
+                </div>
+
+                <div class="workspace-grid" id="workspace-compliance" style="display:none;">
+                    <!-- Left Column: Compliance Settings -->
+                    <div class="settings-sidebar">
+                        <h4 class="sidebar-section-title">Compliance Rules</h4>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Target Portal Profile</label>
+                            <select class="form-select" id="comp-profile" onchange="applyProfileSettings()">
+                                <option value="gst-appeal">GST Portal Appeals (Max 5MB)</option>
+                                <option value="gst-general">GST Portal General (Max 10MB)</option>
+                                <option value="itax-general">Income Tax Portal (Max 5MB)</option>
+                                <option value="mca-general">MCA filings (Max 2MB)</option>
+                                <option value="custom">Custom Threshold</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="comp-custom-size-group" style="display:none;">
+                            <label class="form-label">Custom Max Size (MB)</label>
+                            <input type="number" id="comp-custom-size" class="form-input" min="1" max="100" value="5" oninput="applyProfileSettings()">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Client Name (for Index)</label>
+                            <input type="text" id="comp-client-name" class="form-input" placeholder="e.g. Tata Motors Limited">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Auto-Rename Scheme</label>
+                            <select class="form-select" id="comp-rename-scheme" onchange="applyNamingScheme()">
+                                <option value="alphanumeric">Clean Alphanumeric (No symbols)</option>
+                                <option value="prefix-num">Numeric prefix (01_Doc, 02_Doc)</option>
+                                <option value="none">Keep Original (Cleaned)</option>
+                            </select>
+                        </div>
+
+                        <h4 class="sidebar-section-title" style="margin-top:0.5rem;">Index & manifest</h4>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="comp-add-index" checked>
+                            <label class="checkbox-label" for="comp-add-index">
+                                <strong>Generate Index Page</strong><br>
+                                Inserts a professional PDF index at Page 1 mapping document page ranges.
+                            </label>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="comp-add-manifest" checked>
+                            <label class="checkbox-label" for="comp-add-manifest">
+                                <strong>Separate Manifest PDF</strong><br>
+                                Generates a separate receipt PDF detailing names, page counts, and SHA-256 hashes.
+                            </label>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="comp-auto-split" checked>
+                            <label class="checkbox-label" for="comp-auto-split">
+                                <strong>Auto-split boundary parts</strong><br>
+                                Automatically groups/splits pages to ensure no file exceeds portal limits.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Queue & Pre-flight verification -->
+                    <div class="queue-container">
+                        <div class="queue-header">
+                            <div class="queue-title">Pre-Flight Document Queue <span class="queue-count" id="count-compliance">0</span></div>
+                            <button class="clear-all-btn" onclick="clearQueue('compliance')">Clear All</button>
+                        </div>
+                        <ul class="file-list" id="list-compliance"></ul>
+                        <div class="action-footer">
+                            <div class="output-name-wrapper form-group">
+                                <label class="form-label">Base Output Name</label>
+                                <input type="text" id="filename-compliance" class="form-input" value="Submission_Package">
+                            </div>
+                            <button class="action-button" onclick="runComplianceEngine()">Check & Prepare Pack &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compliance Results Showcase -->
+                <div class="results-panel" id="results-compliance">
+                    <div class="results-header">
+                        <div class="results-title">
+                            <span>✔</span> Portal-Ready Package Generated
+                        </div>
+                        <button class="action-button" style="padding:0.5rem 1.25rem; font-size:0.82rem;" onclick="downloadAllCompliancePack()">Download All Pack</button>
+                    </div>
+                    <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.5rem;">
+                        The compliance engine has verified and packed your files according to portal limits. All special characters have been stripped.
+                    </p>
+                    <div class="results-list" id="results-compliance-list"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ═══ MODE 3: PDF COMPRESSOR & ADVISOR ═══ -->
+        <div class="tab-panel" id="panel-compress">
+            <div class="app-container">
+                <div class="advisor-layout">
+                    <!-- Left: Compression Settings -->
+                    <div class="advisor-card-left">
+                        <div class="dropzone" onclick="triggerBrowse('compress')">
+                            <div class="dropzone-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M19 13H5v-2h14v2z"/>
+                                </svg>
+                            </div>
+                            <div class="dropzone-text">
+                                <h3>Load PDF to Optimize / Compress</h3>
+                                <p>Drag & drop a single PDF (e.g. 20MB scan) to check compression options</p>
+                            </div>
+                            <input type="file" id="input-compress" class="file-input-hidden" accept=".pdf" onchange="handleFileChange(this, 'compress')">
+                        </div>
+
+                        <div class="status-container" id="status-compress">
+                            <div class="status-header">
+                                <span class="status-text" id="status-text-compress">Processing...</span>
+                                <span id="pct-compress">0%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="fill-compress"></div>
+                            </div>
+                        </div>
+
+                        <!-- Settings & Action UI for loaded file -->
+                        <div class="advisor-content" id="advisor-controls" style="display:none;">
+                            <h4 class="sidebar-section-title">Compression Parameters</h4>
+                            
+                            <div style="background:rgba(0,0,0,0.3); padding:1rem; border-radius:10px; border:1px solid var(--border);">
+                                <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem; font-size:0.88rem;">
+                                    <span>Loaded File:</span>
+                                    <strong id="compress-file-name" style="word-break:break-all; text-align:right;">Notice.pdf</strong>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; font-size:0.88rem;">
+                                    <span>Current Size:</span>
+                                    <strong id="compress-file-size">0 MB</strong>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" style="display:flex; justify-content:space-between;">
+                                    <span>Target Upload Portal Limit</span>
+                                    <strong id="compress-target-display" style="color:var(--primary);">5 MB</strong>
+                                </label>
+                                <select class="form-select" id="compress-preset" onchange="adjustCompressTarget()">
+                                    <option value="5">GST Portal Appeals / IT Portal (5 MB)</option>
+                                    <option value="10">GST General / Custom Returns (10 MB)</option>
+                                    <option value="2">MCA Filing Portal Limit (2 MB)</option>
+                                    <option value="0.5">GST Registration proof (500 KB)</option>
+                                    <option value="custom">Custom target size</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" id="compress-custom-size-val-group" style="display:none;">
+                                <label class="form-label">Custom Target Size (MB)</label>
+                                <input type="number" id="compress-custom-target" class="form-input" min="0.1" step="0.1" value="5" oninput="adjustCompressTarget()">
+                            </div>
+
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="compress-auto-split" checked>
+                                <label class="checkbox-label" for="compress-auto-split">
+                                    <strong>Auto-split if compression isn't enough</strong><br>
+                                    If the file size stays larger than target, split it by page chunks with zero loss of quality.
+                                </label>
+                            </div>
+
+                            <!-- Interactive Advisory guidelines based on size -->
+                            <div class="advisor-tip-box" id="compress-tip-box">
+                                <span class="advisor-tip-icon">💡</span>
+                                <div class="advisor-tip-text">
+                                    <h4 id="advisor-tip-title">Legibility Recommendation</h4>
+                                    <p id="advisor-tip-desc">Load a PDF file to see custom scanning and size advice.</p>
+                                </div>
+                            </div>
+
+                            <div class="action-footer" style="border-top:none; padding-top:0; margin-top:0.5rem;">
+                                <button class="action-button" style="width:100%;" onclick="runCompressionEngine()">Optimize & Pack File &rarr;</button>
+                            </div>
+                        </div>
+
+                        <!-- Compressor Results -->
+                        <div class="results-panel" id="results-compress">
+                            <div class="results-header">
+                                <div class="results-title"><span>✔</span> Optimization Complete</div>
+                            </div>
+                            <div class="results-list" id="results-compress-list"></div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right: Detailed compliance handbook guidelines -->
+                    <div style="background:rgba(0,0,0,0.25); border:1px solid var(--border); border-radius:16px; padding:1.5rem; display:flex; flex-direction:column; gap:1.25rem;">
+                        <h4 class="sidebar-section-title">Compliance Scan Advisor</h4>
+                        
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <h4>📁 Digital vs Scanned PDFs</h4>
+                                <p>
+                                    Digital PDFs (exported from Word, Tally, Excel) have vector text and are extremely small (often &lt; 200 KB for 100 pages). Compressing them is unnecessary. Scanned PDFs containing photo images represent 98% of size issues.
+                                </p>
+                            </div>
+
+                            <div class="info-item">
+                                <h4>⚖️ Portal Resolution Standard</h4>
+                                <p>
+                                    To satisfy the GST and IT portal file restrictions without producing blurry invoices:
+                                    <br>• <strong>150 DPI Grayscale/B&W:</strong> Recommended scan setting. Average size is 150 KB per page. Crisp text, small file.
+                                    <br>• <strong>300 DPI Color:</strong> High quality, but averages 1.5 MB per page. A 10-page document will exceed portal limit!
+                                </p>
+                            </div>
+
+                            <div class="info-item">
+                                <h4>⚡ Why "Splitting" beats "Compressing"</h4>
+                                <p>
+                                    Aggressive web compressors downsample images to extremely low quality. This renders figures, ledger columns, and small tax values unreadable, which frequently causes reviewing officers to reject submissions. 
+                                    <br><strong>Best Practice:</strong> Keep full resolution and split the document into sequentially numbered chunks (e.g. Part 1, Part 2). The GST portal supports attaching multiple supporting PDFs.
+                                </p>
+                            </div>
+
+                            <div class="info-item">
+                                <h4>🚫 Avoid Portal Special Characters</h4>
+                                <p>
+                                    Government portal servers often reject files containing special characters in their name. Clean names should only use letters, numbers, spaces, hyphens, and underscores.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Success Modal Dialog -->
+    <div class="success-dialog" id="success-dialog">
+        <div class="dialog-content">
+            <div class="success-checkmark">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+            </div>
+            <h4 class="dialog-title" id="dialog-title">Process Complete!</h4>
+            <p class="dialog-desc" id="dialog-desc">Your PDF documents have been prepared successfully.</p>
+            <button class="dialog-btn" onclick="closeSuccessDialog()">Done</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon" id="toast-icon"></span>
+        <span class="toast-msg" id="toast-msg">Notification Message</span>
+    </div>
+
+    <!-- Developer Footer -->
+    <footer>
+        <div class="credit">Developed with ❤️ by the <span>CA Opensource Community</span></div>
+        <div class="footer-note">100% Client-side local processing. Your PDF documents never leave your browser, ensuring absolute security & privacy.</div>
+    </footer>
+
+    <!-- Offline Library Fallback Script & Application Logic -->
+    <script src="pdf-lib.min.js"></script>
+    <script>
+        // Check if PDFLib is loaded successfully
+        if (typeof PDFLib === 'undefined') {
+            console.warn('Local pdf-lib.min.js not found. Attempting to load from CDN...');
+            showToast('Loading PDF engine from secure CDN...', 'info');
+
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+            script.onload = () => {
+                showToast('PDF Engine loaded successfully!', 'success');
+                initializeApplication();
+            };
+            script.onerror = () => {
+                showToast('Failed to load PDF library. Ensure pdf-lib.min.js is present.', 'error');
+            };
+            document.head.appendChild(script);
+        } else {
+            console.log('pdf-lib loaded locally.');
+            initializeApplication();
+        }
+
+        let appState = {
+            mergeQueue: [],
+            complianceQueue: [],
+            compressFile: null,
+            activeTab: 'merge',
+            compProfileLimit: 5 * 1024 * 1024, // GST Appeal 5MB default
+            compressTargetLimit: 5 * 1024 * 1024
+        };
+
+        function initializeApplication() {
+            // Apply standard drag & drop hooks
+            setupDragAndDrop('merge');
+            setupDragAndDrop('compliance');
+            setupDragAndDrop('compress');
+            applyProfileSettings();
+        }
+
+        // Tab Switcher
+        function switchTab(tabId) {
+            appState.activeTab = tabId;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+
+            document.getElementById(`tab-btn-${tabId}`).classList.add('active');
+            document.getElementById(`panel-${tabId}`).classList.add('active');
+        }
+
+        // Trigger file browser click
+        function triggerBrowse(tabId) {
+            document.getElementById(`input-${tabId}`).click();
+        }
+
+        // Drag & Drop event bindings
+        function setupDragAndDrop(tabId) {
+            const dropzone = document.querySelector(`#panel-${tabId} .dropzone`);
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropzone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    dropzone.classList.add('dragover');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropzone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    dropzone.classList.remove('dragover');
+                }, false);
+            });
+
+            dropzone.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                handleFiles(dt.files, tabId);
+            });
+        }
+
+        function handleFileChange(input, tabId) {
+            handleFiles(input.files, tabId);
+            input.value = ''; // Reset
+        }
+
+        // Read and process added files
+        async function handleFiles(files, tabId) {
+            const pdfFiles = Array.from(files).filter(file => file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf'));
+
+            if (pdfFiles.length === 0) {
+                if (files.length > 0) {
+                    showToast('Please upload valid PDF files.', 'error');
+                }
+                return;
+            }
+
+            if (tabId === 'compress') {
+                // Compressor only takes a single file
+                const file = pdfFiles[0];
+                appState.compressFile = {
+                    name: file.name,
+                    size: file.size,
+                    buffer: new Uint8Array(await readFileAsArrayBuffer(file)),
+                    pages: 0
+                };
+                
+                showStatus(true, 'compress', 'Analyzing PDF pages...');
+                try {
+                    const doc = await PDFLib.PDFDocument.load(appState.compressFile.buffer, { ignoreEncryption: true });
+                    appState.compressFile.pages = doc.getPageCount();
+                } catch(e) {
+                    appState.compressFile.pages = 'Unknown';
+                }
+                showStatus(false, 'compress');
+                
+                document.getElementById('compress-file-name').textContent = appState.compressFile.name;
+                document.getElementById('compress-file-size').textContent = formatBytes(appState.compressFile.size);
+                document.getElementById('advisor-controls').style.display = 'flex';
+                document.getElementById('results-compress').style.display = 'none';
+                
+                updateCompressionAdvice();
+                return;
+            }
+
+            // Standard merge or Compliance Queue
+            const queue = tabId === 'merge' ? appState.mergeQueue : appState.complianceQueue;
+            showStatus(true, tabId, 'Reading added PDFs...');
+
+            for (let i = 0; i < pdfFiles.length; i++) {
+                const file = pdfFiles[i];
+                updateProgress(tabId, Math.round((i / pdfFiles.length) * 100), `Parsing ${file.name}...`);
+
+                try {
+                    const arrayBuffer = await readFileAsArrayBuffer(file);
+                    const uint8Array = new Uint8Array(arrayBuffer);
+                    
+                    let pages = 'Unknown';
+                    let isLocked = false;
+                    let isEncrypted = false;
+
+                    try {
+                        const pdfDoc = await PDFLib.PDFDocument.load(uint8Array.slice(0), { ignoreEncryption: true });
+                        pages = pdfDoc.getPageCount();
+                    } catch (parseErr) {
+                        isLocked = true;
+                        isEncrypted = true;
+                    }
+
+                    // Pre-clean name for Compliance
+                    const cleanName = cleanFilename(file.name);
+
+                    queue.push({
+                        id: Math.random().toString(36).substr(2, 9),
+                        name: file.name,
+                        cleanName: cleanName,
+                        targetName: cleanName, // user can edit
+                        size: file.size,
+                        pages: pages,
+                        buffer: uint8Array,
+                        isLocked: isLocked,
+                        isEncrypted: isEncrypted,
+                        password: '',
+                        isSearchable: true // Default heuristic
+                    });
+
+                } catch (err) {
+                    console.error(err);
+                    showToast(`Failed to parse ${file.name}.`, 'error');
+                }
+            }
+
+            showStatus(false, tabId);
+            renderQueue(tabId);
+            
+            if (tabId === 'compliance') {
+                applyNamingScheme();
+            }
+        }
+
+        function cleanFilename(name) {
+            // Strip extensions, clean special characters, replace spaces with underscores
+            let baseName = name.replace(/\.pdf$/i, '');
+            // Strip everything except alphanumeric, spaces, underscores, hyphens
+            baseName = baseName.replace(/[^a-zA-Z0-9\-_ ]/g, '');
+            // Replace spaces with underscores
+            baseName = baseName.replace(/\s+/g, '_');
+            return baseName + '.pdf';
+        }
+
+        function renderQueue(tabId) {
+            const queue = tabId === 'merge' ? appState.mergeQueue : appState.complianceQueue;
+            const container = document.getElementById(`queue-${tabId}`);
+            const list = document.getElementById(`list-${tabId}`);
+            const count = document.getElementById(`count-${tabId}`);
+
+            if (queue.length === 0) {
+                container.style.display = 'none';
+                if (tabId === 'compliance') {
+                    document.getElementById('workspace-compliance').style.display = 'none';
+                    document.getElementById('results-compliance').style.display = 'none';
+                }
+                return;
+            }
+
+            count.textContent = queue.length;
+            container.style.display = 'flex';
+            if (tabId === 'compliance') {
+                document.getElementById('workspace-compliance').style.display = 'grid';
+            }
+
+            list.innerHTML = '';
+            queue.forEach((file, index) => {
+                const li = document.createElement('li');
+                li.className = 'file-item';
+                
+                // Formulate compliance indicators
+                let badgeHTML = '';
+                let warningRowHTML = '';
+
+                if (tabId === 'compliance') {
+                    // Check file size warning
+                    const isOversized = file.size > appState.compProfileLimit;
+                    badgeHTML += isOversized 
+                        ? `<span class="c-badge cb-warning">Oversized (${formatBytes(file.size)})</span>`
+                        : `<span class="c-badge cb-success">Size OK</span>`;
+                    
+                    // Filename compliance check
+                    const hasSpecialChars = /[^a-zA-Z0-9\-_.]/.test(file.name);
+                    badgeHTML += hasSpecialChars
+                        ? `<span class="c-badge cb-danger" title="Filenames on portals must not contain special symbols.">Invalid Filename symbols</span>`
+                        : `<span class="c-badge cb-success">Name OK</span>`;
+
+                    // Unsearchable heuristic (ratio > 500KB per page)
+                    const isScanHeuristic = file.pages !== 'Unknown' && (file.size / file.pages) > 400 * 1024;
+                    if (isScanHeuristic) {
+                        badgeHTML += `<span class="c-badge cb-neutral" title="This file has high size-per-page, likely a scanned image. Ensure it is legible.">Scanned PDF</span>`;
+                    }
+
+                    // Unlock input row if encrypted
+                    if (file.isLocked) {
+                        badgeHTML += `<span class="c-badge cb-danger">🔒 Encrypted / Locked</span>`;
+                        warningRowHTML += `
+                            <div class="item-expansion-row">
+                                <div class="expansion-field">
+                                    <label>Enter PDF Password to unlock:</label>
+                                    <input type="password" placeholder="Password" id="pw-${file.id}" class="expansion-input">
+                                    <button class="btn-inline-unlock" onclick="unlockFile('${file.id}')">Unlock</button>
+                                </div>
+                            </div>
+                        `;
+                    } else if (file.isEncrypted) {
+                        badgeHTML += `<span class="c-badge cb-success">🔓 Unlocked</span>`;
+                    }
+
+                    // Add rename target box
+                    warningRowHTML += `
+                        <div class="item-expansion-row">
+                            <div class="expansion-field">
+                                <label>Portal Filename:</label>
+                                <input type="text" value="${escapeHtml(file.targetName)}" oninput="updateTargetName('${file.id}', this.value)" class="expansion-input">
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Standard merger badges
+                    if (file.isLocked) {
+                        badgeHTML += `<span class="c-badge cb-danger">🔒 Password Protected</span>`;
+                        warningRowHTML += `
+                            <div class="item-expansion-row">
+                                <div class="expansion-field">
+                                    <label>Decrypt Password:</label>
+                                    <input type="password" placeholder="Password" id="pw-${file.id}" class="expansion-input">
+                                    <button class="btn-inline-unlock" onclick="unlockFile('${file.id}')">Unlock</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+
+                li.innerHTML = `
+                    <div class="file-main-row">
+                        <div class="file-info">
+                            <div class="file-icon">
+                                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                            </div>
+                            <div class="file-details">
+                                <div class="file-name" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
+                                <div class="file-meta">
+                                    <span>${formatBytes(file.size)}</span>
+                                    <span class="meta-dot"></span>
+                                    <span>${file.pages === 'Unknown' ? 'Pages unknown' : `${file.pages} page(s)`}</span>
+                                </div>
+                                <div class="compliance-badges">
+                                    ${badgeHTML}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn" title="Move Up" ${index === 0 ? 'disabled style="opacity:0.2;"' : ''} onclick="moveItem('${tabId}', ${index}, ${index - 1})">
+                                <svg viewBox="0 0 24 24"><path d="M7 14l5-5 5 5z"/></svg>
+                            </button>
+                            <button class="action-btn" title="Move Down" ${index === queue.length - 1 ? 'disabled style="opacity:0.2;"' : ''} onclick="moveItem('${tabId}', ${index}, ${index + 1})">
+                                <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                            </button>
+                            <button class="action-btn btn-delete" title="Remove" onclick="deleteItem('${tabId}', '${file.id}')">
+                                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    ${warningRowHTML}
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        // Queue modifications
+        function moveItem(tabId, from, to) {
+            const queue = tabId === 'merge' ? appState.mergeQueue : appState.complianceQueue;
+            if (to < 0 || to >= queue.length) return;
+            const temp = queue[from];
+            queue[from] = queue[to];
+            queue[to] = temp;
+            renderQueue(tabId);
+            if (tabId === 'compliance') applyNamingScheme();
+        }
+
+        function deleteItem(tabId, id) {
+            if (tabId === 'merge') {
+                appState.mergeQueue = appState.mergeQueue.filter(f => f.id !== id);
+            } else {
+                appState.complianceQueue = appState.complianceQueue.filter(f => f.id !== id);
+            }
+            renderQueue(tabId);
+            showToast('File removed from queue.', 'info');
+        }
+
+        function clearQueue(tabId) {
+            if (confirm('Clear all loaded files in this queue?')) {
+                if (tabId === 'merge') appState.mergeQueue = [];
+                else appState.complianceQueue = [];
+                renderQueue(tabId);
+            }
+        }
+
+        // Inline decrypt
+        async function unlockFile(id) {
+            const tabId = appState.activeTab;
+            const queue = tabId === 'merge' ? appState.mergeQueue : appState.complianceQueue;
+            const file = queue.find(f => f.id === id);
+            const password = document.getElementById(`pw-${id}`).value;
+
+            if (!password) {
+                showToast('Please type a password.', 'error');
+                return;
+            }
+
+            try {
+                showStatus(true, tabId, 'Unlocking PDF file...');
+                const decryptedDoc = await PDFLib.PDFDocument.load(file.buffer, { password });
+                file.pages = decryptedDoc.getPageCount();
+                file.isLocked = false;
+                file.password = password;
+                
+                showToast('PDF file unlocked successfully!', 'success');
+                showStatus(false, tabId);
+                renderQueue(tabId);
+            } catch(err) {
+                showStatus(false, tabId);
+                showToast('Invalid password. Failed to decrypt PDF.', 'error');
+            }
+        }
+
+        function updateTargetName(id, val) {
+            const file = appState.complianceQueue.find(f => f.id === id);
+            if (file) {
+                file.targetName = val;
+            }
+        }
+
+        // Compliance settings helpers
+        function applyProfileSettings() {
+            const profile = document.getElementById('comp-profile').value;
+            const customGroup = document.getElementById('comp-custom-size-group');
+            
+            let limitMB = 5;
+            if (profile === 'gst-appeal') {
+                limitMB = 5;
+                customGroup.style.display = 'none';
+            } else if (profile === 'gst-general') {
+                limitMB = 10;
+                customGroup.style.display = 'none';
+            } else if (profile === 'itax-general') {
+                limitMB = 5;
+                customGroup.style.display = 'none';
+            } else if (profile === 'mca-general') {
+                limitMB = 2;
+                customGroup.style.display = 'none';
+            } else if (profile === 'custom') {
+                customGroup.style.display = 'flex';
+                limitMB = parseFloat(document.getElementById('comp-custom-size').value) || 5;
+            }
+
+            appState.compProfileLimit = limitMB * 1024 * 1024;
+            
+            if (appState.complianceQueue.length > 0) {
+                renderQueue('compliance');
+            }
+        }
+
+        function applyNamingScheme() {
+            const scheme = document.getElementById('comp-rename-scheme').value;
+            appState.complianceQueue.forEach((file, index) => {
+                if (scheme === 'prefix-num') {
+                    const prefix = String(index + 1).padStart(2, '0');
+                    file.targetName = `${prefix}_${file.cleanName}`;
+                } else if (scheme === 'alphanumeric') {
+                    file.targetName = file.cleanName;
+                } else {
+                    // clean original
+                    file.targetName = file.name.replace(/[^a-zA-Z0-9.\-_]/g, '_');
+                }
+            });
+            // Re-render
+            const list = document.getElementById('list-compliance');
+            const inputs = list.querySelectorAll('.expansion-input');
+            appState.complianceQueue.forEach((file, index) => {
+                const el = document.getElementById(`list-compliance`).children[index];
+                if (el) {
+                    const input = el.querySelector('input[type="text"]');
+                    if (input) input.value = file.targetName;
+                }
+            });
+        }
+
+        // PDF Compressor target helper
+        function adjustCompressTarget() {
+            const preset = document.getElementById('compress-preset').value;
+            const customGroup = document.getElementById('compress-custom-size-val-group');
+            let targetMB = 5;
+
+            if (preset === 'custom') {
+                customGroup.style.display = 'flex';
+                targetMB = parseFloat(document.getElementById('compress-custom-target').value) || 5;
+            } else {
+                customGroup.style.display = 'none';
+                targetMB = parseFloat(preset);
+            }
+
+            appState.compressTargetLimit = targetMB * 1024 * 1024;
+            document.getElementById('compress-target-display').textContent = targetMB >= 1 ? `${targetMB} MB` : `${targetMB * 1000} KB`;
+            updateCompressionAdvice();
+        }
+
+        function updateCompressionAdvice() {
+            if (!appState.compressFile) return;
+
+            const file = appState.compressFile;
+            const targetSize = appState.compressTargetLimit;
+            const tipTitle = document.getElementById('advisor-tip-title');
+            const tipDesc = document.getElementById('advisor-tip-desc');
+            const tipBox = document.getElementById('compress-tip-box');
+
+            if (file.size <= targetSize) {
+                tipTitle.textContent = 'File already fits!';
+                tipDesc.textContent = `The PDF is ${formatBytes(file.size)}, which satisfies the target limit of ${formatBytes(targetSize)}. Optimization is recommended to clean metadata, but splitting is unnecessary.`;
+                tipBox.style.borderColor = 'rgba(16, 185, 129, 0.25)';
+                return;
+            }
+
+            const estimatedPages = file.pages === 'Unknown' ? 10 : file.pages;
+            const sizePerPage = file.size / estimatedPages;
+
+            if (sizePerPage > 400 * 1024) {
+                // Scanned recommendation
+                tipTitle.textContent = '⚠️ Heavy Scanned PDF Detected';
+                tipDesc.textContent = `This PDF averages ${formatBytes(sizePerPage)} per page, indicating high-resolution scans. Splitting is strongly recommended to preserve readibility. Officer checks require readable invoice values.`;
+                tipBox.style.borderColor = 'rgba(245, 158, 11, 0.35)';
+            } else {
+                // Vector advice
+                tipTitle.textContent = '⚡ Vector Document Compression';
+                tipDesc.textContent = `Average size is small (${formatBytes(sizePerPage)}/page), likely generated from Tally/Word. Local optimization can strip redundant resources to bring it under limits.`;
+                tipBox.style.borderColor = 'rgba(59, 130, 246, 0.25)';
+            }
+        }
+
+
+        // ═══ ENGINE 1: STANDARD MERGE ═══
+        async function runStandardMerge() {
+            const queue = appState.mergeQueue;
+            if (queue.length === 0) return;
+
+            // Check lock status
+            if (queue.some(f => f.isLocked)) {
+                showToast('Please unlock password-protected files in the queue.', 'error');
+                return;
+            }
+
+            let outputName = document.getElementById('filename-merge').value.trim();
+            if (!outputName) outputName = 'merged_document.pdf';
+            if (!outputName.toLowerCase().endsWith('.pdf')) outputName += '.pdf';
+
+            showStatus(true, 'merge', 'Starting merge operations...');
+            
+            try {
+                const mergedPdf = await PDFLib.PDFDocument.create();
+                
+                for (let i = 0; i < queue.length; i++) {
+                    const file = queue[i];
+                    updateProgress('merge', Math.round((i / queue.length) * 90), `Merging ${file.name}...`);
+                    
+                    const srcPdf = await PDFLib.PDFDocument.load(file.buffer, { 
+                        password: file.password,
+                        ignoreEncryption: true 
+                    });
+                    
+                    const pagesToCopy = srcPdf.getPageIndices();
+                    const copiedPages = await mergedPdf.copyPages(srcPdf, pagesToCopy);
+                    
+                    copiedPages.forEach(page => mergedPdf.addPage(page));
+                }
+
+                updateProgress('merge', 95, 'Saving final merged PDF file...');
+                const pdfBytes = await mergedPdf.save({ useObjectStreams: true });
+                
+                // Trigger download
+                triggerDownload(pdfBytes, outputName);
+                showStatus(false, 'merge');
+                
+                showSuccessDialog('Standard Merge Complete', `Your PDF "${outputName}" has been merged successfully.`);
+            } catch (err) {
+                console.error(err);
+                showStatus(false, 'merge');
+                showToast('Merge execution failed: ' + err.message, 'error');
+            }
+        }
+
+
+        // ═══ ENGINE 2: COMPLIANCE PORTAL BUNDLER ═══
+        async function runComplianceEngine() {
+            const queue = appState.complianceQueue;
+            if (queue.length === 0) return;
+
+            if (queue.some(f => f.isLocked)) {
+                showToast('Unlock all password-protected files before packaging.', 'error');
+                return;
+            }
+
+            const limit = appState.compProfileLimit;
+            const addIndex = document.getElementById('comp-add-index').checked;
+            const addManifest = document.getElementById('comp-add-manifest').checked;
+            const autoSplit = document.getElementById('comp-auto-split').checked;
+            const clientName = document.getElementById('comp-client-name').value.trim() || 'Compliance Submission';
+            let baseOutputName = document.getElementById('filename-compliance').value.trim().replace(/\.pdf$/i, '');
+            if (!baseOutputName) baseOutputName = 'Submission_Package';
+
+            showStatus(true, 'compliance', 'Initiating compliance pre-flight checks...');
+            document.getElementById('results-compliance').style.display = 'none';
+
+            try {
+                // 1. Group documents to prevent crossing size thresholds (Boundary Splitting)
+                let parts = [];
+                let currentPart = [];
+                let currentSize = 0;
+
+                for (let file of queue) {
+                    if (!autoSplit) {
+                        currentPart.push(file);
+                        continue;
+                    }
+
+                    if (currentSize + file.size <= limit) {
+                        currentPart.push(file);
+                        currentSize += file.size;
+                    } else {
+                        if (currentPart.length > 0) {
+                            parts.push(currentPart);
+                        }
+                        currentPart = [];
+                        currentSize = 0;
+
+                        if (file.size > limit) {
+                            // Split single file by pages
+                            const estimatedPageSize = file.size / file.pages;
+                            const pagesPerChunk = Math.max(1, Math.floor(limit / estimatedPageSize));
+                            
+                            let start = 0;
+                            let idx = 1;
+                            while (start < file.pages) {
+                                let end = Math.min(file.pages, start + pagesPerChunk);
+                                parts.push([{
+                                    ...file,
+                                    isSlice: true,
+                                    sliceRange: [start, end - 1],
+                                    targetName: file.targetName.replace(/\.pdf$/i, '') + `_Part${idx}.pdf`,
+                                    size: estimatedPageSize * (end - start)
+                                }]);
+                                idx++;
+                                start = end;
+                            }
+                        } else {
+                            currentPart.push(file);
+                            currentSize = file.size;
+                        }
+                    }
+                }
+                if (currentPart.length > 0) {
+                    parts.push(currentPart);
+                }
+
+                if (parts.length === 0) {
+                    throw new Error('No files to package.');
+                }
+
+                let generatedFiles = [];
+
+                // 2. Build PDF outputs for each part
+                for (let partIdx = 0; partIdx < parts.length; partIdx++) {
+                    const partFiles = parts[partIdx];
+                    updateProgress('compliance', Math.round((partIdx / parts.length) * 80), `Compiling Package Part ${partIdx + 1}...`);
+
+                    const partPdf = await PDFLib.PDFDocument.create();
+                    
+                    // Track pages to render Index later
+                    let indexData = [];
+                    let currentPagePointer = 1;
+
+                    for (let file of partFiles) {
+                        const srcPdf = await PDFLib.PDFDocument.load(file.buffer, {
+                            password: file.password,
+                            ignoreEncryption: true
+                        });
+
+                        let range = srcPdf.getPageIndices();
+                        if (file.isSlice) {
+                            const [s, e] = file.sliceRange;
+                            range = range.slice(s, e + 1);
+                        }
+
+                        const copied = await partPdf.copyPages(srcPdf, range);
+                        copied.forEach(page => partPdf.addPage(page));
+
+                        const pagesAdded = copied.length;
+                        indexData.push({
+                            name: file.targetName.replace(/\.pdf$/i, ''),
+                            start: currentPagePointer,
+                            end: currentPagePointer + pagesAdded - 1,
+                            pages: pagesAdded
+                        });
+                        currentPagePointer += pagesAdded;
+                    }
+
+                    const partBytes = await partPdf.save({ useObjectStreams: true });
+                    const partName = parts.length > 1 ? `${baseOutputName}_Part_${partIdx + 1}.pdf` : `${baseOutputName}.pdf`;
+                    
+                    generatedFiles.push({
+                        name: partName,
+                        bytes: partBytes,
+                        pages: partFiles.reduce((acc, f) => acc + (f.pages || 0), 0),
+                        sha256: await calculateSHA256(partBytes.buffer)
+                    });
+
+                    // Build separate Index PDF if selected
+                    if (addIndex) {
+                        const indexPdf = await PDFLib.PDFDocument.create();
+                        const helveticaFont = await indexPdf.embedFont(PDFLib.StandardFonts.Helvetica);
+                        const helveticaBold = await indexPdf.embedFont(PDFLib.StandardFonts.HelveticaBold);
+                        const indexPage = indexPdf.addPage([595.28, 841.89]); // A4 size
+                        
+                        // Draw Header
+                        indexPage.drawText('INDEX OF COMPLIANCE DOCUMENTS', { x: 50, y: 760, font: helveticaBold, size: 16 });
+                        indexPage.drawText(`Client/Firm: ${clientName}`, { x: 50, y: 730, font: helveticaFont, size: 10 });
+                        indexPage.drawText(`Date of Generation: ${new Date().toLocaleDateString()}`, { x: 50, y: 715, font: helveticaFont, size: 10 });
+                        indexPage.drawText(`Submission Part Reference: ${partName}`, { x: 50, y: 700, font: helveticaFont, size: 10 });
+                        
+                        // Table border line
+                        indexPage.drawLine({ start: { x: 50, y: 685 }, end: { x: 545, y: 685 }, thickness: 1 });
+                        
+                        // Headers
+                        indexPage.drawText('Sr.', { x: 55, y: 668, font: helveticaBold, size: 10 });
+                        indexPage.drawText('Document Name', { x: 90, y: 668, font: helveticaBold, size: 10 });
+                        indexPage.drawText('Page From', { x: 380, y: 668, font: helveticaBold, size: 10 });
+                        indexPage.drawText('Page To', { x: 470, y: 668, font: helveticaBold, size: 10 });
+
+                        indexPage.drawLine({ start: { x: 50, y: 658 }, end: { x: 545, y: 658 }, thickness: 0.75 });
+
+                        // Draw Rows
+                        let yOffset = 640;
+                        indexData.forEach((row, rIdx) => {
+                            indexPage.drawText(String(rIdx + 1), { x: 55, y: yOffset, font: helveticaFont, size: 9 });
+                            
+                            let dispName = row.name;
+                            if (dispName.length > 40) dispName = dispName.substring(0, 37) + '...';
+                            indexPage.drawText(dispName, { x: 90, y: yOffset, font: helveticaFont, size: 9 });
+                            
+                            indexPage.drawText(String(row.start), { x: 380, y: yOffset, font: helveticaFont, size: 9 });
+                            indexPage.drawText(String(row.end), { x: 470, y: yOffset, font: helveticaFont, size: 9 });
+                            
+                            yOffset -= 22;
+                        });
+
+                        indexPage.drawLine({ start: { x: 50, y: yOffset + 10 }, end: { x: 545, y: yOffset + 10 }, thickness: 0.5 });
+                        indexPage.drawText('Index generated automatically for portal submission. No signatures required.', { x: 50, y: 50, font: helveticaFont, size: 8 });
+
+                        const indexBytes = await indexPdf.save({ useObjectStreams: true });
+                        const indexFileName = parts.length > 1 ? `${baseOutputName}_Part_${partIdx + 1}_Index.pdf` : `${baseOutputName}_Index.pdf`;
+                        
+                        generatedFiles.push({
+                            name: indexFileName,
+                            bytes: indexBytes,
+                            pages: 1,
+                            sha256: await calculateSHA256(indexBytes.buffer)
+                        });
+                    }
+                }
+
+                // 3. Manifest PDF generation
+                if (addManifest) {
+                    updateProgress('compliance', 90, 'Assembling submission manifest file...');
+                    const manifestPdf = await PDFLib.PDFDocument.create();
+                    const helveticaFont = await manifestPdf.embedFont(PDFLib.StandardFonts.Helvetica);
+                    const helveticaBold = await manifestPdf.embedFont(PDFLib.StandardFonts.HelveticaBold);
+                    const page = manifestPdf.addPage([595.28, 841.89]);
+
+                    page.drawText('COMPLIANCE PACKAGE MANIFEST RECEIPT', { x: 50, y: 760, font: helveticaBold, size: 16 });
+                    page.drawText(`Firm/Client: ${clientName}`, { x: 50, y: 730, font: helveticaFont, size: 10 });
+                    page.drawText(`Filing Date: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`, { x: 50, y: 715, font: helveticaFont, size: 10 });
+                    page.drawText(`Portal Target: ${document.getElementById('comp-profile').options[document.getElementById('comp-profile').selectedIndex].text}`, { x: 50, y: 700, font: helveticaFont, size: 10 });
+
+                    page.drawLine({ start: { x: 50, y: 685 }, end: { x: 545, y: 685 }, thickness: 1 });
+                    
+                    page.drawText('Generated PDF Name', { x: 55, y: 668, font: helveticaBold, size: 9 });
+                    page.drawText('Pages', { x: 260, y: 668, font: helveticaBold, size: 9 });
+                    page.drawText('Size', { x: 310, y: 668, font: helveticaBold, size: 9 });
+                    page.drawText('SHA-256 Checksum Hash (Offline verification)', { x: 370, y: 668, font: helveticaBold, size: 9 });
+
+                    page.drawLine({ start: { x: 50, y: 658 }, end: { x: 545, y: 658 }, thickness: 0.75 });
+
+                    let yOffset = 640;
+                    generatedFiles.forEach((file, fIdx) => {
+                        page.drawText(file.name, { x: 55, y: yOffset, font: helveticaFont, size: 8 });
+                        page.drawText(String(file.pages), { x: 260, y: yOffset, font: helveticaFont, size: 8 });
+                        page.drawText(formatBytes(file.bytes.length), { x: 310, y: yOffset, font: helveticaFont, size: 8 });
+                        
+                        const shortHash = file.sha256.substring(0, 24) + '...';
+                        page.drawText(shortHash, { x: 370, y: yOffset, font: helveticaFont, size: 8 });
+                        yOffset -= 22;
+                    });
+
+                    page.drawLine({ start: { x: 50, y: yOffset + 10 }, end: { x: 545, y: yOffset + 10 }, thickness: 0.5 });
+                    
+                    const manifestBytes = await manifestPdf.save({ useObjectStreams: true });
+                    generatedFiles.push({
+                        name: `${baseOutputName}_Manifest.pdf`,
+                        bytes: manifestBytes,
+                        pages: 1,
+                        sha256: await calculateSHA256(manifestBytes.buffer)
+                    });
+                }
+
+                // Render Results Showcase
+                showStatus(false, 'compliance');
+                renderComplianceResults(generatedFiles);
+                showSuccessDialog('Compliance Package Ready', `${generatedFiles.length} portal-compliant files generated successfully. Download them below.`);
+            } catch (err) {
+                console.error(err);
+                showStatus(false, 'compliance');
+                showToast('Compliance compilation failed: ' + err.message, 'error');
+            }
+        }
+
+        let currentGeneratedFiles = []; // store for batch downloads
+
+        function renderComplianceResults(files) {
+            currentGeneratedFiles = files;
+            const container = document.getElementById('results-compliance');
+            const list = document.getElementById('results-compliance-list');
+            list.innerHTML = '';
+            container.style.display = 'flex';
+
+            files.forEach((file, index) => {
+                const li = document.createElement('div');
+                li.className = 'result-file-item';
+                li.innerHTML = `
+                    <div class="result-file-meta">
+                        <span class="result-file-name">${escapeHtml(file.name)}</span>
+                        <span class="result-file-details">
+                            Pages: ${file.pages} | Size: ${formatBytes(file.bytes.length)} | Hash: <span style="color:var(--text-secondary);">${file.sha256.substring(0, 16)}...</span>
+                        </span>
+                    </div>
+                    <button class="action-button" style="padding:0.4rem 0.9rem; font-size:0.75rem;" onclick="downloadSingleResult(${index})">Download</button>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function downloadSingleResult(idx) {
+            const file = currentGeneratedFiles[idx];
+            triggerDownload(file.bytes, file.name);
+        }
+
+        function downloadAllCompliancePack() {
+            currentGeneratedFiles.forEach((file, index) => {
+                // Stagger downloads to prevent browser blocking
+                setTimeout(() => {
+                    triggerDownload(file.bytes, file.name);
+                }, index * 400);
+            });
+        }
+
+
+        // ═══ ENGINE 3: COMPRESSOR & ADVISOR ═══
+        async function runCompressionEngine() {
+            if (!appState.compressFile) return;
+
+            const file = appState.compressFile;
+            const targetSize = appState.compressTargetLimit;
+            const autoSplit = document.getElementById('compress-auto-split').checked;
+
+            showStatus(true, 'compress', 'Optimizing PDF structures...');
+            document.getElementById('results-compress').style.display = 'none';
+
+            try {
+                // Try to load and save using Object Stream compression
+                const pdfDoc = await PDFLib.PDFDocument.load(file.buffer, { ignoreEncryption: true });
+                const optBytes = await pdfDoc.save({ useObjectStreams: true });
+                
+                let outputFiles = [];
+
+                if (optBytes.length <= targetSize || !autoSplit) {
+                    outputFiles.push({
+                        name: file.name.replace(/\.pdf$/i, '') + '_optimized.pdf',
+                        bytes: optBytes,
+                        pages: pdfDoc.getPageCount()
+                    });
+                } else {
+                    // Split is required since size limit is exceeded
+                    const estimatedPageSize = optBytes.length / file.pages;
+                    const pagesPerChunk = Math.max(1, Math.floor(targetSize / estimatedPageSize));
+                    
+                    let start = 0;
+                    let idx = 1;
+                    while (start < file.pages) {
+                        let end = Math.min(file.pages, start + pagesPerChunk);
+                        const splitDoc = await PDFLib.PDFDocument.create();
+                        const copied = await splitDoc.copyPages(pdfDoc, Array.from({length: end - start}, (_, i) => start + i));
+                        copied.forEach(p => splitDoc.addPage(p));
+
+                        const splitBytes = await splitDoc.save({ useObjectStreams: true });
+                        outputFiles.push({
+                            name: file.name.replace(/\.pdf$/i, '') + `_Part_${idx}.pdf`,
+                            bytes: splitBytes,
+                            pages: end - start
+                        });
+                        
+                        start = end;
+                        idx++;
+                    }
+                }
+
+                showStatus(false, 'compress');
+                renderCompressResults(outputFiles);
+                showSuccessDialog('Optimization Complete', `Your PDF has been processed and split into ${outputFiles.length} file(s) that conform to target portal parameters.`);
+            } catch (err) {
+                console.error(err);
+                showStatus(false, 'compress');
+                showToast('Compression check failed: ' + err.message, 'error');
+            }
+        }
+
+        function renderCompressResults(files) {
+            const container = document.getElementById('results-compress');
+            const list = document.getElementById('results-compress-list');
+            list.innerHTML = '';
+            container.style.display = 'flex';
+
+            files.forEach((file, index) => {
+                const li = document.createElement('div');
+                li.className = 'result-file-item';
+                li.innerHTML = `
+                    <div class="result-file-meta">
+                        <span class="result-file-name">${escapeHtml(file.name)}</span>
+                        <span class="result-file-details">Pages: ${file.pages} | Size: ${formatBytes(file.bytes.length)}</span>
+                    </div>
+                    <button class="action-button" style="padding:0.4rem 0.9rem; font-size:0.75rem;" onclick="triggerDownload(currentGeneratedFiles[${index}].bytes, currentGeneratedFiles[${index}].name)">Download</button>
+                `;
+                // Store temporarily on globally accessible var for helper bindings
+                li.querySelector('button').onclick = () => triggerDownload(file.bytes, file.name);
+                list.appendChild(li);
+            });
+        }
+
+
+        // ═══ UTILITIES & HELPERS ═══
+        function triggerDownload(bytes, filename) {
+            const blob = new Blob([bytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 600);
+        }
+
+        async function calculateSHA256(buffer) {
+            const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function showStatus(show, tabId, text = '') {
+            const container = document.getElementById(`status-${tabId}`);
+            const statusTxt = document.getElementById(`status-text-${tabId}`);
+            if (show) {
+                container.style.display = 'flex';
+                statusTxt.textContent = text;
+            } else {
+                container.style.display = 'none';
+            }
+        }
+
+        function updateProgress(tabId, percent, text) {
+            const fill = document.getElementById(`fill-${tabId}`);
+            const pct = document.getElementById(`pct-${tabId}`);
+            const statusTxt = document.getElementById(`status-text-${tabId}`);
+
+            fill.style.width = `${percent}%`;
+            pct.textContent = `${percent}%`;
+            if (text) statusTxt.textContent = text;
+        }
+
+        function showSuccessDialog(title, desc) {
+            document.getElementById('dialog-title').textContent = title;
+            document.getElementById('dialog-desc').textContent = desc;
+            document.getElementById('success-dialog').style.display = 'flex';
+        }
+
+        function closeSuccessDialog() {
+            document.getElementById('success-dialog').style.display = 'none';
+        }
+
+        function readFileAsArrayBuffer(file) {
+            return new Promise((resolve, reject) => {
+                const r = new FileReader();
+                r.onload = () => resolve(r.result);
+                r.onerror = () => reject(r.error);
+                r.readAsArrayBuffer(file);
+            });
+        }
+
+        function showToast(msg, type = 'info') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const text = document.getElementById('toast-msg');
+
+            toast.className = 'toast';
+            if (type === 'success') {
+                toast.classList.add('toast-success');
+                icon.className = 'toast-icon success';
+                icon.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`;
+            } else if (type === 'error') {
+                toast.classList.add('toast-error');
+                icon.className = 'toast-icon error';
+                icon.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>`;
+            } else {
+                icon.className = 'toast-icon';
+                icon.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>`;
+            }
+
+            text.textContent = msg;
+            toast.classList.add('show');
+            if (toast.timeout) clearTimeout(toast.timeout);
+            toast.timeout = setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
